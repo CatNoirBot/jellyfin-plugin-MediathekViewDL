@@ -4,6 +4,7 @@ using System.Net.Http;
 using Broadcasters.Api.Ard;
 using Broadcasters.Api.Arte;
 using Broadcasters.Api.Kika;
+using Broadcasters.Api.Zdf;
 using Jellyfin.Plugin.MediathekViewDL.Channels;
 using Jellyfin.Plugin.MediathekViewDL.Configuration;
 using Jellyfin.Plugin.MediathekViewDL.Data;
@@ -28,6 +29,7 @@ using Jellyfin.Plugin.MediathekViewDL.Services.Media;
 using Jellyfin.Plugin.MediathekViewDL.Services.Metadata;
 using Jellyfin.Plugin.MediathekViewDL.Services.Subscriptions;
 using Jellyfin.Plugin.MediathekViewDL.Services.Subscriptions.Runs;
+using Jellyfin.Plugin.MediathekViewDL.Services.Zdf;
 using MediaBrowser.Common.Net;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Channels;
@@ -54,7 +56,7 @@ namespace Jellyfin.Plugin.MediathekViewDL
             // client, which tries IPv6 and IPv4 in parallel: otherwise broken IPv6 blocks the request for minutes. Several
             // addresses of the same kind are still tried one after the other. A typed client goes by the name of its type.
             serviceCollection.AddTransient<UserAgentHandler>();
-            foreach (var clientName in new[] { FileDownloader.HttpClientName, nameof(IHlsLiveStreamDetector), nameof(IDownloadSizeEstimator), nameof(IArteClient), nameof(IArdClient), nameof(IKikaClient) })
+            foreach (var clientName in new[] { FileDownloader.HttpClientName, nameof(IHlsLiveStreamDetector), nameof(IDownloadSizeEstimator), nameof(IArteClient), nameof(IArdClient), nameof(IZdfClient), nameof(IKikaClient) })
             {
                 serviceCollection.AddHttpClient(clientName)
                     .ConfigurePrimaryHttpMessageHandler(services => services.GetRequiredService<IHttpMessageHandlerFactory>().CreateHandler(NamedClient.Default))
@@ -89,10 +91,12 @@ namespace Jellyfin.Plugin.MediathekViewDL
             // Ask the broadcasters for what MediathekView does not say: which versions a programme has, or its season and episode
             serviceCollection.AddHttpClient<IArteClient, ArteClient>();
             serviceCollection.AddHttpClient<IArdClient, ArdClient>();
+            serviceCollection.AddHttpClient<IZdfClient, ZdfClient>();
             serviceCollection.AddHttpClient<IKikaClient, KikaClient>();
             serviceCollection.AddTransient<IArteVersionFinder, ArteVersionFinder>();
             serviceCollection.AddTransient<IVersionFinder>(services => services.GetRequiredService<IArteVersionFinder>());
             serviceCollection.AddTransient<IVersionFinder, ArdVersionFinder>();
+            serviceCollection.AddTransient<IVersionFinder, ZdfVersionFinder>();
             serviceCollection.AddTransient<IVersionFinder, KikaEpisodeFinder>();
 
             // Rules for which groups are the same episode

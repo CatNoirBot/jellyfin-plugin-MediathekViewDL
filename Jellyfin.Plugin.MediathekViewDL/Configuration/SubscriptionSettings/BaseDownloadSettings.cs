@@ -39,15 +39,21 @@ public record BaseDownloadSettings
     public bool? SearchArdVersions { get; init; }
 
     /// <summary>
+    /// Gets a value indicating whether to ask the ZDF Mediathek for the versions of a programme, instead of only using what the
+    /// search found. Null means the same as for <see cref="SearchArteLanguages"/>.
+    /// </summary>
+    public bool? SearchZdfVersions { get; init; }
+
+    /// <summary>
     /// Gets a value indicating whether to ask KiKA for season and episode, which its entries in MediathekView do not have. Null
     /// means the same as for <see cref="SearchArteLanguages"/>: later episodes would suddenly have other names than the first ones.
     /// </summary>
     public bool? SearchKikaSeasons { get; init; }
 
     /// <summary>
-    /// Gets a value indicating whether to load a programme by day, too, that arte or the ARD only shows from 22 to 6 o'clock. Then
-    /// it comes as MediathekView lists it, without the language of the original. Only with <see cref="SearchArteLanguages"/> or
-    /// <see cref="SearchArdVersions"/>, as nobody else tells that it is one.
+    /// Gets a value indicating whether to load a programme by day, too, that its broadcaster only shows at night. Then
+    /// it comes as MediathekView lists it, without the language of the original. Only with <see cref="SearchArteLanguages"/>,
+    /// <see cref="SearchArdVersions"/> or <see cref="SearchZdfVersions"/>, as nobody else tells that it is one.
     /// </summary>
     public bool DownloadAgeRestrictedByDay { get; init; }
 

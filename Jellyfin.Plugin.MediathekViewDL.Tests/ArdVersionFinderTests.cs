@@ -291,7 +291,7 @@ public sealed class ArdVersionFinderTests : IDisposable
     [InlineData("Folge 4: Aufbruch (S05/E04)", "S05E04 Aufbruch")] // the title knows it better
     [InlineData("Der lange Abschied", " Der lange Abschied")]
     [InlineData("Der Jahresrückblick (2019)", "2019 Der Jahresrückblick")]
-    public async Task Subscription_ShouldNumberAnEpisode_OfTheOnlySeason(string title, string expected)
+    public async Task Subscription_ShouldNumberAnEpisode_OfTheSeason(string title, string expected)
     {
         // Arrange
         _ard.Change = answer => answer.Replace("\"SINGLE\"", "\"SEASON_SERIES\", \"availableSeasons\": [\"1\"]", StringComparison.Ordinal).Replace(Sounds, title, StringComparison.Ordinal);
@@ -310,7 +310,7 @@ public sealed class ArdVersionFinderTests : IDisposable
         var client = new Mock<IArdClient>();
         client.Setup(x => x.GetProgrammeAsync(Page, It.IsAny<CancellationToken>())).Returns((string page, CancellationToken token) => _client.GetProgrammeAsync(page, token));
         client.Setup(x => x.GetProgrammeAsync("bmlnaHQvMQ", It.IsAny<CancellationToken>())).ThrowsAsync(new AgeRestrictionException());
-        client.Setup(x => x.GetProgrammeAsync("c2lsZW50", It.IsAny<CancellationToken>())).ReturnsAsync((ArdProgramme?)null);
+        client.Setup(x => x.GetProgrammeAsync("c2lsZW50", It.IsAny<CancellationToken>())).ReturnsAsync((BroadcasterProgramme?)null);
         var run = new SubscriptionRun(_subscription.Id, _subscription.Name);
 
         // Act

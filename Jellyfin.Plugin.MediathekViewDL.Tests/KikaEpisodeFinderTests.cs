@@ -35,7 +35,7 @@ public sealed class KikaEpisodeFinderTests : IDisposable
     {
         _kikaMock.Setup(x => x.GetSeasonsAsync(Series, It.IsAny<IReadOnlyCollection<int>>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((string _, IReadOnlyCollection<int> seasons, CancellationToken _) => new KikaSeries("Tiere bis unters Dach", _listed.Where(episode => seasons.Contains(episode.Season!.Value)).ToList()));
-        _ardMock.Setup(x => x.GetProgrammeAsync(It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync(ArdProgramme.NotFound);
+        _ardMock.Setup(x => x.GetProgrammeAsync(It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync(BroadcasterProgramme.NotFound);
         SetUpSearch();
         _finder = CreateFinder();
     }
@@ -84,7 +84,7 @@ public sealed class KikaEpisodeFinderTests : IDisposable
         SetUpEpisode("alarm", Alarm, 12, 149, new KikaReference("page"));
         List(12, "145-149");
         List(11, "131-143");
-        _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync(new ArdProgramme(title, null, TimeSpan.Zero, [], []));
+        _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync(new BroadcasterProgramme(title, null, TimeSpan.Zero, [], []));
 
         // Act
         var group = await CompleteAsync();
@@ -121,7 +121,7 @@ public sealed class KikaEpisodeFinderTests : IDisposable
         SetUpEpisode("alarm", Alarm, 12, 149);
         SetUpEpisode("lamb", "148. Rettet das Lamm!", 12, 148);
         _listed.Add(new KikaEpisode("146. Das Geheimnis des Papageis", Series, 12, 146, new KikaReference("page")));
-        _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync(new ArdProgramme("Das Geheimnis des Papageis (S12/E03)", null, TimeSpan.Zero, [], []));
+        _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync(new BroadcasterProgramme("Das Geheimnis des Papageis (S12/E03)", null, TimeSpan.Zero, [], []));
 
         // Act: also in a later run, when nothing is listed any more
         var groups = await CompleteAsync(_finder, CreateEntry("alarm", Alarm), CreateEntry("lamb", "148. Rettet das Lamm!"));
@@ -142,7 +142,7 @@ public sealed class KikaEpisodeFinderTests : IDisposable
         SetUpEpisode("alarm", Alarm, 12, 149, new KikaReference("busy"));
         _listed.Add(new KikaEpisode("146. Das Geheimnis des Papageis", Series, 12, 146, new KikaReference("page")));
         _ardMock.Setup(x => x.GetProgrammeAsync("busy", It.IsAny<CancellationToken>())).ThrowsAsync(new BroadcasterBusyException(null));
-        _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync(new ArdProgramme("Das Geheimnis des Papageis (S12/E03)", null, TimeSpan.Zero, [], []));
+        _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync(new BroadcasterProgramme("Das Geheimnis des Papageis (S12/E03)", null, TimeSpan.Zero, [], []));
 
         // Act
         var group = await CompleteAsync();
@@ -176,7 +176,7 @@ public sealed class KikaEpisodeFinderTests : IDisposable
                 Assert.Single(await CompleteAsync(_finder, CreateEntry("first", "1. Hundeherz")));
                 break;
             case "ard":
-                _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync((ArdProgramme?)null);
+                _ardMock.Setup(x => x.GetProgrammeAsync("page", It.IsAny<CancellationToken>())).ReturnsAsync((BroadcasterProgramme?)null);
                 break;
             default:
                 _apiMock.Setup(x => x.SearchAsync(It.IsAny<ApiQueryDto>(), It.IsAny<CancellationToken>())).ThrowsAsync(new MediathekConnectionException("offline"));

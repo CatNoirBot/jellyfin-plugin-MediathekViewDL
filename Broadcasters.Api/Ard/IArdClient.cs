@@ -16,5 +16,5 @@ public interface IArdClient
     /// <returns>The programme, or null if there was no answer that can be read. A page that does not exist has no versions.</returns>
     /// <exception cref="BroadcasterBusyException">The ARD was asked too often.</exception>
     /// <exception cref="AgeRestrictionException">The ARD does not show it by day.</exception>
-    Task<ArdProgramme?> GetProgrammeAsync(string programme, CancellationToken cancellationToken);
+    Task<BroadcasterProgramme?> GetProgrammeAsync(string programme, CancellationToken cancellationToken);
 }

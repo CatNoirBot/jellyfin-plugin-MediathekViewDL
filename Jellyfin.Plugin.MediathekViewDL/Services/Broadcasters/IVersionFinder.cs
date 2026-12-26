@@ -14,7 +14,7 @@ namespace Jellyfin.Plugin.MediathekViewDL.Services.Broadcasters;
 public interface IVersionFinder
 {
     /// <summary>
-    /// Gets the name of the broadcaster, "arte", "ARD" or "KiKA".
+    /// Gets the name of the broadcaster, "arte", "ARD", "ZDF" or "KiKA".
     /// </summary>
     string Broadcaster { get; }
 
@@ -46,11 +46,11 @@ public interface IVersionFinder
     Task<IReadOnlyList<ResultGroupDto>> CompleteAsync(IReadOnlyList<ResultGroupDto> groups, bool keepUnanswered, CancellationToken cancellationToken, Action<int, int>? report = null, TimeSpan? patience = null);
 
     /// <summary>
-    /// Tells whether the broadcaster does not show a programme now, because it is not for the young. That is so from 6 to 22 o'clock, and
+    /// Tells whether the broadcaster does not show a programme now, because it is not for the young. That is so by day, and
     /// <see cref="CompleteAsync"/> leaves its entries as they are.
     /// </summary>
     /// <param name="programme">The programme, see <see cref="GetProgramme"/>.</param>
-    /// <returns>True if that is the last thing the broadcaster said about it. Only of interest for entries <see cref="CompleteAsync"/> has just
+    /// <returns>How old one has to be, if that is the last thing the broadcaster said about it, null otherwise. Only of interest for entries <see cref="CompleteAsync"/> has just
     /// returned, as the next answer can be another one.</returns>
-    bool IsAgeRestricted(string programme);
+    int? GetAgeRestriction(string programme);
 }

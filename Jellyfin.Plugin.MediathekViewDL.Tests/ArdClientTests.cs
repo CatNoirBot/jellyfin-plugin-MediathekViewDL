@@ -119,7 +119,7 @@ public class ArdClientTests
         var programme = await _client.GetProgrammeAsync("id", CancellationToken.None);
 
         // Assert
-        Assert.Equal(expected, programme!.OnlySeason);
+        Assert.Equal(expected, programme!.Season);
     }
 
     [Theory]
@@ -133,7 +133,7 @@ public class ArdClientTests
             .Replace("\"blockedByFsk\": false", $"\"blockedByFsk\": {(isBlocked ? "true" : "false")}", StringComparison.Ordinal);
 
         // Act
-        ArdProgramme? programme = null;
+        BroadcasterProgramme? programme = null;
         var exception = await Record.ExceptionAsync(async () => programme = await _client.GetProgrammeAsync("id", CancellationToken.None));
 
         // Assert
@@ -179,7 +179,7 @@ public class ArdClientTests
         Assert.Equal(TimeSpan.FromSeconds(expected), exception.RetryAfter);
     }
 
-    private static string Describe(ArdVersion version) =>
+    private static string Describe(ProgrammeVersion version) =>
         $"{version.Language}{(version.IsOriginal ? " ov" : string.Empty)}{(version.HasAudioDescription ? " ad" : string.Empty)}{(version.HasClearLanguage ? " ks" : string.Empty)}{(version.HasSignLanguage ? " dgs" : string.Empty)}";
 
     /// <summary>
