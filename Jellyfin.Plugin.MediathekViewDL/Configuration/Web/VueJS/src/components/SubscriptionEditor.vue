@@ -82,6 +82,7 @@ watch(() => props.subscription, (newVal) => {
         audioLanguagesText.value = joinLanguageCodes(copy.Download.SelectedAudioLanguages)
         copy.Download.SearchArteLanguages = copy.Download.SearchArteLanguages ?? false
         copy.Download.SearchArdVersions = copy.Download.SearchArdVersions ?? false
+        copy.Download.SearchKikaSeasons = copy.Download.SearchKikaSeasons ?? false
         copy.Download.SubtitleLanguages = copy.Download.SubtitleLanguages || 'GermanAndAudio'
         copy.Accessibility.AllowClearLanguage = copy.Accessibility.AllowClearLanguage ?? false
         copy.Search.BroadcastWeekdays = copy.Search.BroadcastWeekdays ?? []
@@ -344,6 +345,12 @@ function updateDate(target, field, value) {
                             <input v-model="editedSub.Download.DownloadAgeRestrictedByDay" type="checkbox"> Sendungen ab 16 auch tagsüber laden
                         </label>
                         <p class="field-desc">arte und die ARD geben sie nur von 22 bis 6 Uhr frei. Ist die Einstellung aus, überspringt das Abo sie tagsüber und lädt sie, wenn die geplante Aufgabe „Mediathek Abo-Downloader“ in dieser Zeit läuft. Ist sie an, lädt es tagsüber das, was MediathekView nennt. Originalfassungen haben dann keine bekannte Sprache (<code>und</code>).</p>
+                    </div>
+                    <div class="checkbox-field">
+                        <label>
+                            <input v-model="editedSub.Download.SearchKikaSeasons" type="checkbox"> Staffel und Folge bei KiKA abfragen
+                        </label>
+                        <p class="field-desc">In MediathekView haben Sendungen von KiKA keine Staffel, und viele zählen ihre Folgen über alle Staffeln hinweg. Das Abo fragt KiKA nach der Staffel und rechnet die Nummer um: Aus „149. Böller-Alarm“ wird <code>S12E06 - Böller-Alarm</code>. Lässt sie sich nicht sicher bestimmen, bleibt die Folge, wie sie ist. Nach dem Einschalten heißen neue Folgen anders als die vorhandenen.</p>
                     </div>
                     <div class="checkbox-field">
                         <label>

@@ -1,0 +1,11 @@
+{
+  "docType": "broadcastSeries",
+  "id": "tiere-bis-unters-dach-100",
+  "title": "Tiere bis unters Dach",
+  "videoSubchannel": {
+    "id": "alle-folgen-652",
+    "url": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652",
+    "videosPageUrl": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=0&videoType=mainContent&platform=kikade",
+    "videoType": "mainContent"
+  }
+}

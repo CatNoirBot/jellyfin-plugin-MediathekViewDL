@@ -8,12 +8,13 @@ using MediathekView.Api.Models;
 namespace Jellyfin.Plugin.MediathekViewDL.Services.Broadcasters;
 
 /// <summary>
-/// Gets the versions of programmes from the broadcaster itself. One entry in MediathekView is enough to find them all.
+/// Gets the versions of programmes from the broadcaster itself. One entry in MediathekView is enough to find them all. For KiKA it
+/// is only season and episode.
 /// </summary>
 public interface IVersionFinder
 {
     /// <summary>
-    /// Gets the name of the broadcaster, "arte" or "ARD".
+    /// Gets the name of the broadcaster, "arte", "ARD" or "KiKA".
     /// </summary>
     string Broadcaster { get; }
 
