@@ -1,0 +1,89 @@
+{
+  "content": [
+    {
+      "docType": "externalVideo",
+      "id": "armes-schwein-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIzNjI1NzQ",
+      "title": "144. Armes Schwein",
+      "videoDetails": {
+        "season": "12",
+        "episodeNumber": "144",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "ein-hund-sieht-rot-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIzNjI1Nzg",
+      "title": "145. Ein Hund sieht rot",
+      "videoDetails": {
+        "season": "12",
+        "episodeNumber": "145",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "das-geheimnis-des-papageis-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIzNjI1ODI",
+      "title": "146. Das Geheimnis des Papageis",
+      "videoDetails": {
+        "season": "12",
+        "episodeNumber": "146",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "pferdemaedchen-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIzNjMwODk",
+      "title": "147. Pferdemädchen",
+      "videoDetails": {
+        "season": "12",
+        "episodeNumber": "147",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "rettet-das-lamm-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIzNjMxMTE",
+      "title": "148. Rettet das Lamm!",
+      "videoDetails": {
+        "season": "12",
+        "episodeNumber": "148",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "boeller-alarm-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIzNjMxMTI",
+      "title": "149. Böller-Alarm",
+      "videoDetails": {
+        "season": "12",
+        "episodeNumber": "149",
+        "videoType": "mainContent"
+      }
+    }
+  ],
+  "meta": {
+    "page": 0,
+    "pageSize": 12,
+    "offset": 0,
+    "totalPages": null,
+    "totalElements": null,
+    "size": 6,
+    "first": true,
+    "last": true,
+    "empty": false,
+    "duration": null,
+    "search_type": null
+  },
+  "links": {
+    "first": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=0&platform=kikade",
+    "previous": null,
+    "next": null,
+    "last": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=0&platform=kikade"
+  }
+}

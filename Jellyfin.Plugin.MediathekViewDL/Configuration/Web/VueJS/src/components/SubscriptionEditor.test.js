@@ -34,6 +34,7 @@ describe('SubscriptionEditor', () => {
         const saved = wrapper.emitted('save')[0][0]
         expect(saved.Download.SearchArteLanguages).toBe(expectedSearchArte)
         expect(saved.Download.SearchArdVersions).toBe(false)
+        expect(saved.Download.SearchKikaSeasons).toBe(false)
         expect(saved.Download.SubtitleLanguages).toBe(expectedSubtitles)
         wrapper.unmount()
     })

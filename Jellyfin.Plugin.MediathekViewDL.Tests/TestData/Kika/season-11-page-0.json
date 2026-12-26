@@ -1,0 +1,155 @@
+{
+  "content": [
+    {
+      "docType": "externalVideo",
+      "id": "hund-ohne-namen-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzA5NTg",
+      "title": "131. Hund ohne Namen",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "131",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "rudi-rentier-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzA5Nzg",
+      "title": "132. Rudi Rentier",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "132",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "ich-sehe-was-was-du-nicht-siehst-120",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzA5OTY",
+      "title": "133. Ich sehe was, was du nicht siehst",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "133",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "schneeflocke-muss-bleiben-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzEwMjg",
+      "title": "134. Schneeflocke muss bleiben",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "134",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "fahrerflucht-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzEwMzA",
+      "title": "135. Fahrerflucht",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "135",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "genug-ist-genug-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzEwMzk",
+      "title": "136. Genug ist genug",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "136",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "rasende-gluecksbringer-102",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyNzEwNDI",
+      "title": "137. Rasende Glücksbringer",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "137",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "mission-maulwurf-100",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyODU1Njk",
+      "title": "138. Mission Maulwurf",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "138",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "tierretter-100",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyODU1NzE",
+      "title": "139. Tierretter",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "139",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "eine-ratte-aus-lyon-100",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyODU1Nzc",
+      "title": "140. Eine Ratte aus Lyon",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "140",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "pferdefluesterer-100",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyODU1ODM",
+      "title": "141. Pferdeflüsterer",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "141",
+        "videoType": "mainContent"
+      }
+    },
+    {
+      "docType": "externalVideo",
+      "id": "ein-ganz-spezieller-hund-100",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyODU1OTE",
+      "title": "142. Ein ganz spezieller Hund",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "142",
+        "videoType": "mainContent"
+      }
+    }
+  ],
+  "meta": {
+    "page": 0,
+    "pageSize": 12,
+    "offset": 0,
+    "totalPages": null,
+    "totalElements": null,
+    "size": 12,
+    "first": true,
+    "last": false,
+    "empty": false,
+    "duration": null,
+    "search_type": null
+  },
+  "links": {
+    "first": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=0&platform=kikade",
+    "previous": null,
+    "next": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=1&platform=kikade",
+    "last": null
+  }
+}

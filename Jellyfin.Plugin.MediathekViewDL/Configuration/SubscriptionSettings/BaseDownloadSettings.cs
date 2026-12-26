@@ -39,6 +39,12 @@ public record BaseDownloadSettings
     public bool? SearchArdVersions { get; init; }
 
     /// <summary>
+    /// Gets a value indicating whether to ask KiKA for season and episode, which its entries in MediathekView do not have. Null
+    /// means the same as for <see cref="SearchArteLanguages"/>: later episodes would suddenly have other names than the first ones.
+    /// </summary>
+    public bool? SearchKikaSeasons { get; init; }
+
+    /// <summary>
     /// Gets a value indicating whether to load a programme by day, too, that arte or the ARD only shows from 22 to 6 o'clock. Then
     /// it comes as MediathekView lists it, without the language of the original. Only with <see cref="SearchArteLanguages"/> or
     /// <see cref="SearchArdVersions"/>, as nobody else tells that it is one.

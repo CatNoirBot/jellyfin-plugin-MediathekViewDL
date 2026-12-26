@@ -3,6 +3,7 @@ using System.IO;
 using System.Net.Http;
 using Broadcasters.Api.Ard;
 using Broadcasters.Api.Arte;
+using Broadcasters.Api.Kika;
 using Jellyfin.Plugin.MediathekViewDL.Channels;
 using Jellyfin.Plugin.MediathekViewDL.Configuration;
 using Jellyfin.Plugin.MediathekViewDL.Data;
@@ -21,6 +22,7 @@ using Jellyfin.Plugin.MediathekViewDL.Services.Enrichment;
 using Jellyfin.Plugin.MediathekViewDL.Services.Finishing;
 using Jellyfin.Plugin.MediathekViewDL.Services.Grouping;
 using Jellyfin.Plugin.MediathekViewDL.Services.Jobs;
+using Jellyfin.Plugin.MediathekViewDL.Services.Kika;
 using Jellyfin.Plugin.MediathekViewDL.Services.Library;
 using Jellyfin.Plugin.MediathekViewDL.Services.Media;
 using Jellyfin.Plugin.MediathekViewDL.Services.Metadata;
@@ -52,7 +54,7 @@ namespace Jellyfin.Plugin.MediathekViewDL
             // client, which tries IPv6 and IPv4 in parallel: otherwise broken IPv6 blocks the request for minutes. Several
             // addresses of the same kind are still tried one after the other. A typed client goes by the name of its type.
             serviceCollection.AddTransient<UserAgentHandler>();
-            foreach (var clientName in new[] { FileDownloader.HttpClientName, nameof(IHlsLiveStreamDetector), nameof(IDownloadSizeEstimator), nameof(IArteClient), nameof(IArdClient) })
+            foreach (var clientName in new[] { FileDownloader.HttpClientName, nameof(IHlsLiveStreamDetector), nameof(IDownloadSizeEstimator), nameof(IArteClient), nameof(IArdClient), nameof(IKikaClient) })
             {
                 serviceCollection.AddHttpClient(clientName)
                     .ConfigurePrimaryHttpMessageHandler(services => services.GetRequiredService<IHttpMessageHandlerFactory>().CreateHandler(NamedClient.Default))
@@ -84,12 +86,14 @@ namespace Jellyfin.Plugin.MediathekViewDL
             serviceCollection.AddSingleton<IEnricher, MediathekViewEnricher>();
             serviceCollection.AddSingleton<IEnrichmentService, EnrichmentService>();
 
-            // Ask the broadcasters which versions a programme has. MediathekView does not list all of them
+            // Ask the broadcasters for what MediathekView does not say: which versions a programme has, or its season and episode
             serviceCollection.AddHttpClient<IArteClient, ArteClient>();
             serviceCollection.AddHttpClient<IArdClient, ArdClient>();
+            serviceCollection.AddHttpClient<IKikaClient, KikaClient>();
             serviceCollection.AddTransient<IArteVersionFinder, ArteVersionFinder>();
             serviceCollection.AddTransient<IVersionFinder>(services => services.GetRequiredService<IArteVersionFinder>());
             serviceCollection.AddTransient<IVersionFinder, ArdVersionFinder>();
+            serviceCollection.AddTransient<IVersionFinder, KikaEpisodeFinder>();
 
             // Rules for which groups are the same episode
             serviceCollection.AddSingleton<IGroupingRule, MediathekViewGroupingRule>();

@@ -232,8 +232,9 @@ public class SubscriptionProcessor : ISubscriptionProcessor
         IReadOnlyList<ResultGroupDto> results = await QueryApiAsync(subscription, run, cancellationToken).ToListAsync(cancellationToken).ConfigureAwait(false);
         run.Report(RunStage.Asking, 0, 1);
 
-        // Asking the broadcasters takes much longer than what comes after it.
-        var finders = _versionFinders.Where(finder => finder.IsWanted(subscription.Download)).ToList();
+        // Asking the broadcasters takes much longer than what comes after it. One without any entry must not cost the others their time.
+        var pages = results.SelectMany(group => group.Versions).Select(entry => entry.WebsiteUrl).ToList();
+        var finders = _versionFinders.Where(finder => finder.IsWanted(subscription.Download) && pages.Exists(page => finder.GetProgramme(page) is not null)).ToList();
         var (step, steps) = (9 * finders.Count, Math.Max(1, 10 * finders.Count));
         var restricted = new Dictionary<string, (string Broadcaster, string Programme)>();
         for (var i = 0; i < finders.Count; i++)

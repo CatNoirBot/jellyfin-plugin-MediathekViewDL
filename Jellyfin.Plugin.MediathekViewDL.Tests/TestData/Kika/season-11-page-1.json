@@ -1,0 +1,34 @@
+{
+  "content": [
+    {
+      "docType": "externalVideo",
+      "id": "was-fuer-ein-esel-100",
+      "externalId": "ard-Y3JpZDovL3N3ci5kZS9hZXgvbzIyODU2MTI",
+      "title": "143. Was für ein Esel!",
+      "videoDetails": {
+        "season": "11",
+        "episodeNumber": "143",
+        "videoType": "mainContent"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "pageSize": 12,
+    "offset": 12,
+    "totalPages": null,
+    "totalElements": null,
+    "size": 1,
+    "first": false,
+    "last": true,
+    "empty": false,
+    "duration": null,
+    "search_type": null
+  },
+  "links": {
+    "first": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=0&platform=kikade",
+    "previous": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=0&platform=kikade",
+    "next": null,
+    "last": "https://www.kika.de/ackley/v1/videosubchannels/alle-folgen-652/videos?page=1&platform=kikade"
+  }
+}

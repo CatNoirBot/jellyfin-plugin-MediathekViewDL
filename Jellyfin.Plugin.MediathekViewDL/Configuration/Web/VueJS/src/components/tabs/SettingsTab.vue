@@ -56,6 +56,7 @@ const defAlwaysCreateSubfolder = ref(false)
 const defEnhancedDuplicateDetection = ref(false)
 const defSearchArteLanguages = ref(true)
 const defSearchArdVersions = ref(true)
+const defSearchKikaSeasons = ref(true)
 const defSubtitleLanguages = ref('GermanAndAudio')
 const defMinHeight = ref('')
 const defMaxHeight = ref('')
@@ -170,6 +171,7 @@ async function loadConfig() {
     defEnhancedDuplicateDetection.value = defDl.EnhancedDuplicateDetection ?? false
     defSearchArteLanguages.value = defDl.SearchArteLanguages ?? true
     defSearchArdVersions.value = defDl.SearchArdVersions ?? true
+    defSearchKikaSeasons.value = defDl.SearchKikaSeasons ?? true
     defSubtitleLanguages.value = defDl.SubtitleLanguages || 'GermanAndAudio'
     defMinHeight.value = defDl.MinHeight ?? ''
     defMaxHeight.value = defDl.MaxHeight ?? ''
@@ -261,6 +263,7 @@ async function saveConfig() {
         EnhancedDuplicateDetection: defEnhancedDuplicateDetection.value,
         SearchArteLanguages: defSearchArteLanguages.value,
         SearchArdVersions: defSearchArdVersions.value,
+        SearchKikaSeasons: defSearchKikaSeasons.value,
         SubtitleLanguages: defSubtitleLanguages.value,
         MinHeight: defMinHeight.value !== '' ? parseInt(defMinHeight.value) : null,
         MaxHeight: defMaxHeight.value !== '' ? parseInt(defMaxHeight.value) : null,
@@ -700,6 +703,10 @@ defineExpose({ save: saveConfig })
           <div class="checkbox-field">
             <label><input v-model="defSearchArdVersions" type="checkbox"> Fassungen bei der ARD abfragen</label>
             <p class="field-desc">Fragt bei Sendungen der ARD Mediathek direkt dort nach allen Fassungen, der Sprache des Originals und ob es ein Trailer oder Bonusmaterial ist. Bestehende Abos ändern sich nicht.</p>
+          </div>
+          <div class="checkbox-field">
+            <label><input v-model="defSearchKikaSeasons" type="checkbox"> Staffel und Folge bei KiKA abfragen</label>
+            <p class="field-desc">Fragt bei Sendungen von KiKA direkt dort nach der Staffel und rechnet die fortlaufende Nummer in die Folge der Staffel um. Bestehende Abos ändern sich nicht.</p>
           </div>
           <div class="checkbox-field">
             <label><input v-model="defAlwaysCreateSubfolder" type="checkbox"> Unterordner für Abo erstellen</label>

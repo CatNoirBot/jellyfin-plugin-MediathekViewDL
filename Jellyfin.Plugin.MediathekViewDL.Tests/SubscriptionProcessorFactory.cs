@@ -1,5 +1,6 @@
 using Broadcasters.Api.Ard;
 using Broadcasters.Api.Arte;
+using Broadcasters.Api.Kika;
 using Jellyfin.Plugin.MediathekViewDL.Configuration;
 using Jellyfin.Plugin.MediathekViewDL.Data;
 using Jellyfin.Plugin.MediathekViewDL.Services.Ard;
@@ -9,6 +10,7 @@ using Jellyfin.Plugin.MediathekViewDL.Services.Downloading.Queue;
 using Jellyfin.Plugin.MediathekViewDL.Services.Duplicates;
 using Jellyfin.Plugin.MediathekViewDL.Services.Grouping;
 using Jellyfin.Plugin.MediathekViewDL.Services.Jobs;
+using Jellyfin.Plugin.MediathekViewDL.Services.Kika;
 using Jellyfin.Plugin.MediathekViewDL.Services.Library;
 using Jellyfin.Plugin.MediathekViewDL.Services.Media;
 using Jellyfin.Plugin.MediathekViewDL.Services.Metadata;
@@ -41,7 +43,8 @@ internal static class SubscriptionProcessorFactory
         IVideoQualitySelector? qualitySelector = null,
         IEmbeddedMetadataReader? metadataReader = null,
         IArteClient? arteClient = null,
-        IArdClient? ardClient = null)
+        IArdClient? ardClient = null,
+        IKikaClient? kikaClient = null)
     {
         queue ??= Mock.Of<IDownloadQueueManager>();
         history ??= Mock.Of<IDownloadHistoryRepository>();
@@ -71,7 +74,11 @@ internal static class SubscriptionProcessorFactory
             qualitySelector,
             new DownloadJobFactory(fileNameBuilder, qualitySelector, metadataReader, queue, sameTitleResolver),
             arteVersionFinder,
-            [arteVersionFinder, new ArdVersionFinder(ardClient ?? Mock.Of<IArdClient>(), videoParser, cache, Mock.Of<ILogger<ArdVersionFinder>>())],
+            [
+                arteVersionFinder,
+                new ArdVersionFinder(ardClient ?? Mock.Of<IArdClient>(), videoParser, cache, Mock.Of<ILogger<ArdVersionFinder>>()),
+                new KikaEpisodeFinder(kikaClient ?? Mock.Of<IKikaClient>(), ardClient ?? Mock.Of<IArdClient>(), apiClient, videoParser, cache, Mock.Of<ILogger<KikaEpisodeFinder>>()),
+            ],
             new KnownVideoFinder(history, fileNameBuilder, metadataReader),
             sameTitleResolver);
     }
