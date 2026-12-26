@@ -142,7 +142,7 @@ public abstract class VersionFinder<T> : IVersionFinder
     }
 
     /// <inheritdoc />
-    public bool IsAgeRestricted(string programme) => _cache.Get<Answer>(GetKey(programme))?.IsAgeRestricted == true;
+    public int? GetAgeRestriction(string programme) => _cache.Get<Answer>(GetKey(programme))?.MinimumAge;
 
     /// <summary>
     /// Asks the broadcaster about a programme.
@@ -222,14 +222,14 @@ public abstract class VersionFinder<T> : IVersionFinder
             }
 
             IReadOnlyList<T>? versions;
-            var isAgeRestricted = false;
+            int? minimumAge = null;
             try
             {
                 versions = await AskBroadcasterAsync(programme, token).ConfigureAwait(false);
             }
-            catch (AgeRestrictionException)
+            catch (AgeRestrictionException ex)
             {
-                (versions, isAgeRestricted) = ([], true);
+                (versions, minimumAge) = ([], ex.Age);
             }
             catch (BroadcasterBusyException ex)
             {
@@ -256,13 +256,13 @@ public abstract class VersionFinder<T> : IVersionFinder
             _cache.Remove(GetFailureKey(programme));
             _cache.Remove(GetWaitingKey(programme));
             _cache.Remove(GetFailureKey(Everything));
-            answers[programme] = _cache.Set(GetKey(programme), new Answer(now, versions, isAgeRestricted), _maxLifetime);
+            answers[programme] = _cache.Set(GetKey(programme), new Answer(now, versions, minimumAge), _maxLifetime);
         }
 
         Answer? GetKnownAnswer(string programme)
         {
             var answer = _cache.Get<Answer>(GetKey(programme));
-            return answer is { IsAgeRestricted: true } && now - answer.Time >= _lifetimeOfRestriction ? null : answer;
+            return answer is { MinimumAge: not null } && now - answer.Time >= _lifetimeOfRestriction ? null : answer;
         }
     }
 
@@ -284,5 +284,5 @@ public abstract class VersionFinder<T> : IVersionFinder
     private bool HasWaitedLongEnough(string programme, DateTimeOffset now) => new[] { GetFailureKey(programme), GetWaitingKey(programme), GetFailureKey(Everything) }
         .Any(key => _cache.TryGetValue(key, out DateTimeOffset since) && now - since >= _maxWait);
 
-    private sealed record Answer(DateTimeOffset Time, IReadOnlyList<T> Versions, bool IsAgeRestricted = false);
+    private sealed record Answer(DateTimeOffset Time, IReadOnlyList<T> Versions, int? MinimumAge = null);
 }

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using Jellyfin.Plugin.MediathekViewDL.Services.Duplicates;
 using Jellyfin.Plugin.MediathekViewDL.Services.Jobs;
@@ -15,6 +17,7 @@ namespace Jellyfin.Plugin.MediathekViewDL.Services.Subscriptions.Runs;
 public static class RunTexts
 {
     private const string Ard = "ARD";
+    private const string Zdf = "ZDF";
 
     /// <summary>
     /// A version that was downloaded before.
@@ -65,16 +68,17 @@ public static class RunTexts
     /// <summary>
     /// Tells that a programme has to wait, because its broadcaster was not asked about it or did not answer.
     /// </summary>
-    /// <param name="broadcaster">The broadcaster, "arte" or "ARD".</param>
+    /// <param name="broadcaster">The broadcaster, "arte", "ARD", "ZDF" or "KiKA".</param>
     /// <returns>The reason.</returns>
-    public static string GetNoAnswer(string broadcaster) => $"{(broadcaster == Ard ? $"Die {Ard}" : broadcaster)} hat noch nicht geantwortet, der nächste Lauf versucht es wieder";
+    public static string GetNoAnswer(string broadcaster) => $"{(broadcaster == Ard ? $"Die {Ard}" : broadcaster == Zdf ? $"Das {Zdf}" : broadcaster)} hat noch nicht geantwortet, der nächste Lauf versucht es wieder";
 
     /// <summary>
     /// Tells that a programme is not shown by day.
     /// </summary>
     /// <param name="broadcaster">The broadcaster.</param>
+    /// <param name="age">How old one has to be.</param>
     /// <returns>The reason.</returns>
-    public static string GetAgeRestricted(string broadcaster) => $"Erst ab 16: {WithArticle(broadcaster)} gibt die Sendung nur von 22 bis 6 Uhr frei, ein Lauf in dieser Zeit lädt sie";
+    public static string GetAgeRestricted(string broadcaster, int age) => $"Erst ab {age}: {WithArticle(broadcaster)} gibt die Sendung nur von {GetHour(age)} bis 6 Uhr frei, ein Lauf in dieser Zeit lädt sie";
 
     /// <summary>
     /// Tells that the versions of the broadcaster were put in place of an entry of MediathekView.
@@ -87,10 +91,10 @@ public static class RunTexts
     /// Tells what to do about programmes that are not shown by day.
     /// </summary>
     /// <param name="broadcaster">The broadcaster.</param>
-    /// <param name="count">How many there are.</param>
+    /// <param name="ages">How old one has to be for each of them.</param>
     /// <returns>The hint.</returns>
-    public static string GetAgeHint(string broadcaster, int count) =>
-        $"{(count == 1 ? "Eine Sendung" : $"{count} Sendungen")} ab 16 übersprungen, {WithArticle(broadcaster)} gibt sie nur von 22 bis 6 Uhr frei. Die geplante Aufgabe „Mediathek Abo-Downloader“ muss in dieser Zeit laufen, z. B. um 23 Uhr.";
+    public static string GetAgeHint(string broadcaster, IReadOnlyCollection<int> ages) =>
+        $"{(ages.Count == 1 ? "Eine Sendung" : $"{ages.Count} Sendungen")} ab {ages.Min()} übersprungen, {WithArticle(broadcaster)} gibt sie nur von {GetHour(ages.Max())} bis 6 Uhr frei. Die geplante Aufgabe „Mediathek Abo-Downloader“ muss in dieser Zeit laufen, z. B. um 23 Uhr.";
 
     /// <summary>
     /// Tells why the subscription does not want a version.
@@ -187,5 +191,13 @@ public static class RunTexts
         };
     }
 
-    private static string WithArticle(string broadcaster) => broadcaster == Ard ? $"die {Ard}" : broadcaster;
+    private static string WithArticle(string broadcaster) => broadcaster == Ard ? $"die {Ard}" : broadcaster == Zdf ? $"das {Zdf}" : broadcaster;
+
+    // What the ZDF names. The others only do this for 16.
+    private static int GetHour(int age) => age switch
+    {
+        < 16 => 20,
+        < 18 => 22,
+        _ => 23,
+    };
 }

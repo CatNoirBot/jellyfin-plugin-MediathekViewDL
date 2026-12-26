@@ -63,7 +63,7 @@ describe('SubscriptionFactory', () => {
             expect([subscription.Download.SearchArteLanguages, subscription.Download.SubtitleLanguages]).toEqual([false, 'All'])
         })
 
-        it.each(['SearchArteLanguages', 'SearchArdVersions', 'SearchKikaSeasons'])('ShouldAskTheBroadcastersByDefault_ButKeepWhatIsSet %s', (setting) => {
+        it.each(['SearchArteLanguages', 'SearchArdVersions', 'SearchZdfVersions', 'SearchKikaSeasons'])('ShouldAskTheBroadcastersByDefault_ButKeepWhatIsSet %s', (setting) => {
             // Arrange / Act: null is what the server sends as long as nobody saved a default
             const values = [undefined, null, true, false].map(value => SubscriptionFactory.createDefault({ DownloadSettings: { [setting]: value } }).Download[setting])
             // Assert

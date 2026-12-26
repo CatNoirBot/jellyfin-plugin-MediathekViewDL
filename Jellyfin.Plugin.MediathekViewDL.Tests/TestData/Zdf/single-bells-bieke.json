@@ -1,0 +1,374 @@
+{
+  "document": {
+    "id": "bieke-100",
+    "type": "video",
+    "headline": "Serien | Single Bells",
+    "titel": "Bieke",
+    "externalId": "SCMS_4517853c-d28f-4422-8b93-3ca6d470046f",
+    "sharingUrl": "https://www.zdf.de/video/serien/single-bells-104/bieke-100",
+    "contentType": "episode",
+    "structureNodePath": "/zdf/serien/single-bells",
+    "seasonNumber": "03",
+    "episodeNumber": "04",
+    "channel": "ZDFneo",
+    "length": 1516,
+    "fsk": "none",
+    "geoLocation": "dach",
+    "brandId": "single-bells-104",
+    "brandTitle": "Single Bells",
+    "streams": [
+      {
+        "sourceVariant": "default",
+        "label": "Normal",
+        "extId": "261201_2255_sendung_sbc",
+        "geoLocation": "dach",
+        "streamApiUrlIOS": "https://api.zdf.de/tmd/2/ios_native_4/vod/ptmd/mediathek/261201_2255_sendung_sbc/4",
+        "streamApiUrlAndroid": "https://api.zdf.de/tmd/2/android_native_5/vod/ptmd/mediathek/261201_2255_sendung_sbc/4"
+      }
+    ],
+    "formitaeten": [
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_508k_p9,_a1a2_808k_p11,_a1a2_1628k_p13,_a1a2_3328k_p15,_a1a2_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:TV%20Ton,1:nld:Originalton%20niederl%C3%A4ndisch,2:deu:Audiodeskription",
+        "quality": "auto",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a3a4_508k_p9,_a1a2_508k_p9,_a5a6_508k_p9,_a3a4_808k_p11,_a3a4_1628k_p13,_a3a4_3328k_p15,_a3a4_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:nld:Originalton%20niederl%C3%A4ndisch,1:deu:TV%20Ton,2:deu:Audiodeskription",
+        "quality": "auto",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a5a6_508k_p9,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_808k_p11,_a5a6_1628k_p13,_a5a6_3328k_p15,_a5a6_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:Audiodeskription,1:deu:TV%20Ton,2:nld:Originalton%20niederl%C3%A4ndisch",
+        "quality": "auto",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a1a2_1628k_p13,_a3a4_1628k_p13,_a5a6_1628k_p13,_a1a2_3328k_p15,_a1a2_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:TV%20Ton,1:nld:Originalton%20niederl%C3%A4ndisch,2:deu:Audiodeskription",
+        "quality": "veryhigh",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a3a4_1628k_p13,_a1a2_1628k_p13,_a5a6_1628k_p13,_a3a4_3328k_p15,_a3a4_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:nld:Originalton%20niederl%C3%A4ndisch,1:deu:TV%20Ton,2:deu:Audiodeskription",
+        "quality": "veryhigh",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a5a6_1628k_p13,_a1a2_1628k_p13,_a3a4_1628k_p13,_a5a6_3328k_p15,_a5a6_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:Audiodeskription,1:deu:TV%20Ton,2:nld:Originalton%20niederl%C3%A4ndisch",
+        "quality": "veryhigh",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_508k_p9,_a1a2_808k_p11,_a1a2_1628k_p13,_a1a2_3328k_p15,_a1a2_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:TV%20Ton,1:nld:Originalton%20niederl%C3%A4ndisch,2:deu:Audiodeskription",
+        "quality": "high",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a3a4_508k_p9,_a1a2_508k_p9,_a5a6_508k_p9,_a3a4_808k_p11,_a3a4_1628k_p13,_a3a4_3328k_p15,_a3a4_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:nld:Originalton%20niederl%C3%A4ndisch,1:deu:TV%20Ton,2:deu:Audiodeskription",
+        "quality": "high",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a5a6_508k_p9,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_808k_p11,_a5a6_1628k_p13,_a5a6_3328k_p15,_a5a6_6628k_p61,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:Audiodeskription,1:deu:TV%20Ton,2:nld:Originalton%20niederl%C3%A4ndisch",
+        "quality": "high",
+        "hd": true,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_508k_p9,_a1a2_808k_p11,_a1a2_1628k_p13,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:TV%20Ton,1:nld:Originalton%20niederl%C3%A4ndisch,2:deu:Audiodeskription",
+        "quality": "med",
+        "hd": false,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a3a4_508k_p9,_a1a2_508k_p9,_a5a6_508k_p9,_a3a4_808k_p11,_a3a4_1628k_p13,v17.mp4.csmil/master.m3u8?audiotrack=0:nld:Originalton%20niederl%C3%A4ndisch,1:deu:TV%20Ton,2:deu:Audiodeskription",
+        "quality": "med",
+        "hd": false,
+        "mimeType": "application/x-mpegURL",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a5a6_508k_p9,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_808k_p11,_a5a6_1628k_p13,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:Audiodeskription,1:deu:TV%20Ton,2:nld:Originalton%20niederl%C3%A4ndisch",
+        "quality": "med",
+        "hd": false,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_508k_p9,_a1a2_808k_p11,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:TV%20Ton,1:nld:Originalton%20niederl%C3%A4ndisch,2:deu:Audiodeskription",
+        "quality": "low",
+        "hd": false,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a3a4_508k_p9,_a1a2_508k_p9,_a5a6_508k_p9,_a3a4_808k_p11,v17.mp4.csmil/master.m3u8?audiotrack=0:nld:Originalton%20niederl%C3%A4ndisch,1:deu:TV%20Ton,2:deu:Audiodeskription",
+        "quality": "low",
+        "hd": false,
+        "mimeType": "application/x-mpegURL",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_ts_http_m3u8_http",
+        "url": "https://zdfvod.akamaized.net/i/mp4/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc,_a5a6_508k_p9,_a1a2_508k_p9,_a3a4_508k_p9,_a5a6_808k_p11,v17.mp4.csmil/master.m3u8?audiotrack=0:deu:Audiodeskription,1:deu:TV%20Ton,2:nld:Originalton%20niederl%C3%A4ndisch",
+        "quality": "low",
+        "hd": false,
+        "mimeType": "application/x-mpegURL",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_6628k_p61v17.mp4",
+        "quality": "fhd",
+        "hd": true,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_6628k_p61v17.mp4",
+        "quality": "fhd",
+        "hd": true,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_6628k_p61v17.mp4",
+        "quality": "fhd",
+        "hd": true,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_3328k_p15v17.mp4",
+        "quality": "hd",
+        "hd": true,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_3328k_p15v17.mp4",
+        "quality": "hd",
+        "hd": true,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_3328k_p15v17.mp4",
+        "quality": "hd",
+        "hd": true,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_1628k_p13v17.mp4",
+        "quality": "veryhigh",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_1628k_p13v17.mp4",
+        "quality": "veryhigh",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_1628k_p13v17.mp4",
+        "quality": "veryhigh",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_808k_p11v17.mp4",
+        "quality": "high",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_808k_p11v17.mp4",
+        "quality": "high",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_808k_p11v17.mp4",
+        "quality": "high",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_508k_p9v17.mp4",
+        "quality": "low",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_508k_p9v17.mp4",
+        "quality": "low",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://nrodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_508k_p9v17.mp4",
+        "quality": "low",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://rodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_1628k_p13v17.mp4",
+        "quality": "veryhigh",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://rodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_1628k_p13v17.mp4",
+        "quality": "veryhigh",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://rodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_1628k_p13v17.mp4",
+        "quality": "veryhigh",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://rodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a1a2_808k_p11v17.mp4",
+        "quality": "high",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "main"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://rodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a3a4_808k_p11v17.mp4",
+        "quality": "high",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "nld",
+        "class": "ot"
+      },
+      {
+        "type": "h264_aac_mp4_http_na_na",
+        "url": "https://rodlzdf-a.akamaihd.net/dach/zdf/26/12/261201_2255_sendung_sbc/4/261201_2255_sendung_sbc_a5a6_808k_p11v17.mp4",
+        "quality": "high",
+        "hd": false,
+        "mimeType": "video/mp4",
+        "language": "deu",
+        "class": "ad"
+      }
+    ],
+    "captions": [
+      {
+        "class": "hoh",
+        "format": "ebu-tt-d-basic-de",
+        "language": "deu",
+        "offset": 0,
+        "profile": "http://zdf.de/rels/streams/ptmd/caption",
+        "uri": "https://utstreaming.zdf.de/mtt/zdf/26/12/261201_2255_sendung_sbc/4/F1055462_hoh_deu_Single_Bells_304_Bieke_25fps_Nicolai_2026.xml"
+      },
+      {
+        "class": "hoh",
+        "format": "webvtt",
+        "language": "deu",
+        "offset": 0,
+        "profile": "http://zdf.de/rels/streams/ptmd/caption",
+        "uri": "https://utstreaming.zdf.de/mtt/zdf/26/12/261201_2255_sendung_sbc/4/F1055462_hoh_deu_Single_Bells_304_Bieke_25fps_Nicolai_2026.vtt"
+      }
+    ]
+  }
+}

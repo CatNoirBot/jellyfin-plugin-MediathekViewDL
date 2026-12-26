@@ -46,7 +46,7 @@ public partial class ArdClient : IArdClient
     internal TimeSpan RequestTimeout { get; init; } = TimeSpan.FromSeconds(20);
 
     /// <inheritdoc />
-    public async Task<ArdProgramme?> GetProgrammeAsync(string programme, CancellationToken cancellationToken)
+    public async Task<BroadcasterProgramme?> GetProgrammeAsync(string programme, CancellationToken cancellationToken)
     {
         try
         {
@@ -57,7 +57,7 @@ public partial class ArdClient : IArdClient
             using var response = await _httpClient.GetAsync(url, timeout.Token).ConfigureAwait(false);
             if (response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Gone)
             {
-                return ArdProgramme.NotFound;
+                return BroadcasterProgramme.NotFound;
             }
 
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
@@ -76,7 +76,7 @@ public partial class ArdClient : IArdClient
         }
     }
 
-    private static ArdProgramme Read(Page? page)
+    private static BroadcasterProgramme Read(Page? page)
     {
         var player = page?.Widgets is [var first, ..] ? first : null;
         var media = player?.MediaCollection?.Embedded;
@@ -89,17 +89,17 @@ public partial class ArdClient : IArdClient
         var title = page?.Title ?? player?.Title;
         if (string.IsNullOrWhiteSpace(title))
         {
-            return ArdProgramme.NotFound;
+            return BroadcasterProgramme.NotFound;
         }
 
         var duration = TimeSpan.FromSeconds(media?.Meta?.DurationSeconds ?? 0);
-        return new ArdProgramme(title, GetType(page!.CoreAssetType, player?.Show?.CoreAssetType, title, player?.Synopsis, duration), duration, versions, ReadSubtitles(media).ToList())
+        return new BroadcasterProgramme(title, GetType(page!.CoreAssetType, player?.Show?.CoreAssetType, title, player?.Synopsis, duration), duration, versions, ReadSubtitles(media).ToList())
         {
-            OnlySeason = player?.Show is { CoreAssetType: "SEASON_SERIES", AvailableSeasons: [var season] } && int.TryParse(season, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : null,
+            Season = player?.Show is { CoreAssetType: "SEASON_SERIES", AvailableSeasons: [var season] } && int.TryParse(season, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : null,
         };
     }
 
-    private static List<ArdVersion> ReadVersions(EmbeddedMedia? media) => (media?.Streams ?? []).OfType<Stream>()
+    private static List<ProgrammeVersion> ReadVersions(EmbeddedMedia? media) => (media?.Streams ?? []).OfType<Stream>()
         .Where(stream => stream.Kind is "main" or "sign-language")
         .SelectMany(stream => (stream.Media ?? []).OfType<Video>().Select(video => (Video: video, IsSigned: stream.Kind == "sign-language", Sound: video.Audios is [var sound, ..] ? sound : null)))
 
@@ -108,7 +108,7 @@ public partial class ArdClient : IArdClient
         .Where(found => found.Video is { MimeType: "video/mp4", Url: not null }
             && (found.Sound?.Kind == "standard" || (!found.IsSigned && found.Sound?.Kind is "audio-description" or "speech-optimized")))
         .GroupBy(found => (Language: GetLanguage(found.Sound!.LanguageCode, media!.Meta?.OvLanguageCode), found.Sound.Kind, found.IsSigned), found => found.Video)
-        .Select(version => new ArdVersion(
+        .Select(version => new ProgrammeVersion(
             version.Key.Language,
             version.Key.Kind == "audio-description",
             version.Key.IsSigned,

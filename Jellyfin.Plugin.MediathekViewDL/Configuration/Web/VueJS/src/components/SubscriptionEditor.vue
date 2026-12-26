@@ -82,6 +82,7 @@ watch(() => props.subscription, (newVal) => {
         audioLanguagesText.value = joinLanguageCodes(copy.Download.SelectedAudioLanguages)
         copy.Download.SearchArteLanguages = copy.Download.SearchArteLanguages ?? false
         copy.Download.SearchArdVersions = copy.Download.SearchArdVersions ?? false
+        copy.Download.SearchZdfVersions = copy.Download.SearchZdfVersions ?? false
         copy.Download.SearchKikaSeasons = copy.Download.SearchKikaSeasons ?? false
         copy.Download.SubtitleLanguages = copy.Download.SubtitleLanguages || 'GermanAndAudio'
         copy.Accessibility.AllowClearLanguage = copy.Accessibility.AllowClearLanguage ?? false
@@ -340,11 +341,17 @@ function updateDate(target, field, value) {
                         </label>
                         <p class="field-desc">Fragt bei Sendungen der ARD Mediathek direkt dort nach allen Fassungen. Ein Treffer reicht dann für das normale Video, den Originalton, die Audiodeskription, die klare Sprache und die Gebärdensprache, und Originalfassungen bekommen ihre echte Sprache, z. B. <code>eng</code>. Trailer, Making-ofs und anderes Bonusmaterial erkennt das Abo ebenfalls daran, und viele Filme. Welche Fassungen geladen werden, stellen Sie wie bisher ein.</p>
                     </div>
-                    <div v-if="editedSub.Download.SearchArteLanguages || editedSub.Download.SearchArdVersions" class="checkbox-field">
+                    <div class="checkbox-field">
                         <label>
-                            <input v-model="editedSub.Download.DownloadAgeRestrictedByDay" type="checkbox"> Sendungen ab 16 auch tagsüber laden
+                            <input v-model="editedSub.Download.SearchZdfVersions" type="checkbox"> Fassungen beim ZDF abfragen
                         </label>
-                        <p class="field-desc">arte und die ARD geben sie nur von 22 bis 6 Uhr frei. Ist die Einstellung aus, überspringt das Abo sie tagsüber und lädt sie, wenn die geplante Aufgabe „Mediathek Abo-Downloader“ in dieser Zeit läuft. Ist sie an, lädt es tagsüber das, was MediathekView nennt. Originalfassungen haben dann keine bekannte Sprache (<code>und</code>).</p>
+                        <p class="field-desc">Fragt bei Sendungen des ZDF und teils von 3sat direkt beim ZDF nach allen Fassungen. Ein Treffer reicht dann für das normale Video, den Originalton mit seiner echten Sprache und die Audiodeskription. Filme erkennt das Abo ebenfalls daran. Die Gebärdensprache kommt weiter nur, wenn die Suche sie findet. Welche Fassungen geladen werden, stellen Sie wie bisher ein.</p>
+                    </div>
+                    <div v-if="editedSub.Download.SearchArteLanguages || editedSub.Download.SearchArdVersions || editedSub.Download.SearchZdfVersions" class="checkbox-field">
+                        <label>
+                            <input v-model="editedSub.Download.DownloadAgeRestrictedByDay" type="checkbox"> Sendungen mit Altersfreigabe auch tagsüber laden
+                        </label>
+                        <p class="field-desc">arte, ARD und ZDF geben Sendungen ab 16 nur von 22 bis 6 Uhr frei, das ZDF auch solche ab 12 erst ab 20 Uhr. Ist die Einstellung aus, überspringt das Abo sie tagsüber und lädt sie, wenn die geplante Aufgabe „Mediathek Abo-Downloader“ in dieser Zeit läuft. Ist sie an, lädt es tagsüber das, was MediathekView nennt. Originalfassungen haben dann keine bekannte Sprache (<code>und</code>).</p>
                     </div>
                     <div class="checkbox-field">
                         <label>

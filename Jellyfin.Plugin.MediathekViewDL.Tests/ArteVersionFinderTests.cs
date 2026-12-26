@@ -422,10 +422,10 @@ public sealed class ArteVersionFinderTests : IDisposable
         IReadOnlyList<ResultGroupDto> groups = [ResultGroupDto.FromSingleVersion(_german)];
 
         // Act
-        var byDay = (await finder.CompleteAsync(groups, keepUnanswered: false, CancellationToken.None), finder.IsAgeRestricted("129848-012-A"));
+        var byDay = (await finder.CompleteAsync(groups, keepUnanswered: false, CancellationToken.None), finder.GetAgeRestriction("129848-012-A") is 16);
         _clock.Now += TimeSpan.FromMinutes(5);
         client.Setup(x => x.GetVersionsAsync("129848-012-A", It.IsAny<CancellationToken>())).ReturnsAsync(answersAtNight ? [] : null);
-        var atNight = (await finder.CompleteAsync(groups, keepUnanswered: false, CancellationToken.None), finder.IsAgeRestricted("129848-012-A"));
+        var atNight = (await finder.CompleteAsync(groups, keepUnanswered: false, CancellationToken.None), finder.GetAgeRestriction("129848-012-A") is 16);
 
         // Assert: without an answer it waits for the next run
         Assert.Equal((1, true), (byDay.Item1.Count, byDay.Item2));

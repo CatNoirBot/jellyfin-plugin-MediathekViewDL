@@ -236,7 +236,7 @@ public class SubscriptionProcessor : ISubscriptionProcessor
         var pages = results.SelectMany(group => group.Versions).Select(entry => entry.WebsiteUrl).ToList();
         var finders = _versionFinders.Where(finder => finder.IsWanted(subscription.Download) && pages.Exists(page => finder.GetProgramme(page) is not null)).ToList();
         var (step, steps) = (9 * finders.Count, Math.Max(1, 10 * finders.Count));
-        var restricted = new Dictionary<string, (string Broadcaster, string Programme)>();
+        var restricted = new Dictionary<string, (string Broadcaster, string Programme, int Age)>();
         for (var i = 0; i < finders.Count; i++)
         {
             var (finder, before) = (finders[i], i);
@@ -247,9 +247,9 @@ public class SubscriptionProcessor : ISubscriptionProcessor
             {
                 foreach (var page in results.SelectMany(group => group.Versions).Select(entry => entry.WebsiteUrl).OfType<string>())
                 {
-                    if (finder.GetProgramme(page) is { } programme && finder.IsAgeRestricted(programme))
+                    if (finder.GetProgramme(page) is { } programme && finder.GetAgeRestriction(programme) is { } age)
                     {
-                        restricted[page] = (finder.Broadcaster, programme);
+                        restricted[page] = (finder.Broadcaster, programme, age);
                     }
                 }
             }
@@ -269,7 +269,7 @@ public class SubscriptionProcessor : ISubscriptionProcessor
         }
 
         var episodes = _groupMerger.Merge(LeaveOutBurnedInDuplicates(keepUnanswered ? groups : await LeaveOutUnansweredAsync(groups, subscription, run).ConfigureAwait(false), run));
-        var hidden = new HashSet<(string Broadcaster, string Programme)>();
+        var hidden = new HashSet<(string Broadcaster, string Programme, int Age)>();
         for (var i = 0; i < episodes.Count; i++)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -302,7 +302,7 @@ public class SubscriptionProcessor : ISubscriptionProcessor
                 hidden.Add(restricted[restrictedPage]);
                 foreach (var version in check.Missing)
                 {
-                    run.Note(RunOutcome.Waiting, version.Entry, RunTexts.GetAgeRestricted(restricted[restrictedPage].Broadcaster));
+                    run.Note(RunOutcome.Waiting, version.Entry, RunTexts.GetAgeRestricted(restricted[restrictedPage].Broadcaster, restricted[restrictedPage].Age));
                 }
 
                 check = check with { Missing = [] };
@@ -312,10 +312,10 @@ public class SubscriptionProcessor : ISubscriptionProcessor
         }
 
         // The versions of a programme can be in several groups.
-        foreach (var (broadcaster, count) in hidden.CountBy(programme => programme.Broadcaster))
+        foreach (var programmes in hidden.GroupBy(programme => programme.Broadcaster, programme => programme.Age))
         {
-            _logger.LogWarning("Skipping {Count} programmes for subscription '{SubscriptionName}': {Broadcaster} only shows them from 22 to 6 o'clock, so the scheduled task has to run then.", count, subscription.Name, broadcaster);
-            run.Warn(RunTexts.GetAgeHint(broadcaster, count));
+            _logger.LogWarning("Skipping {Count} programmes for subscription '{SubscriptionName}': {Broadcaster} does not show them by day, so the scheduled task has to run at night.", programmes.Count(), subscription.Name, programmes.Key);
+            run.Warn(RunTexts.GetAgeHint(programmes.Key, programmes.ToList()));
         }
     }
 

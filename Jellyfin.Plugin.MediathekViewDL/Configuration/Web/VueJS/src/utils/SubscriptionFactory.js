@@ -25,6 +25,7 @@ export const SubscriptionFactory = {
       SelectedAudioLanguages: [],
       SearchArteLanguages: defaults.DownloadSettings?.SearchArteLanguages ?? true,
       SearchArdVersions: defaults.DownloadSettings?.SearchArdVersions ?? true,
+      SearchZdfVersions: defaults.DownloadSettings?.SearchZdfVersions ?? true,
       SearchKikaSeasons: defaults.DownloadSettings?.SearchKikaSeasons ?? true,
       SubtitleLanguages: defaults.DownloadSettings?.SubtitleLanguages || 'GermanAndAudio'
     },

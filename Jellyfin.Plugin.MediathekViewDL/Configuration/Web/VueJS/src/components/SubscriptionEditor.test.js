@@ -34,16 +34,17 @@ describe('SubscriptionEditor', () => {
         const saved = wrapper.emitted('save')[0][0]
         expect(saved.Download.SearchArteLanguages).toBe(expectedSearchArte)
         expect(saved.Download.SearchArdVersions).toBe(false)
+        expect(saved.Download.SearchZdfVersions).toBe(false)
         expect(saved.Download.SearchKikaSeasons).toBe(false)
         expect(saved.Download.SubtitleLanguages).toBe(expectedSubtitles)
         wrapper.unmount()
     })
 
-    it.each(['SearchArteLanguages', 'SearchArdVersions'])('Save_ShouldKeepWhetherToLoadAgeRestrictedProgrammesByDay %s', async (setting) => {
+    it.each(['SearchArteLanguages', 'SearchArdVersions', 'SearchZdfVersions'])('Save_ShouldKeepWhetherToLoadAgeRestrictedProgrammesByDay %s', async (setting) => {
         // Arrange
         const wrapper = await openEditor({ [setting]: true })
         await wrapper.find('[data-tour="editor-tab-download"]').trigger('click')
-        const option = wrapper.findAll('.checkbox-field').find(field => field.text().startsWith('Sendungen ab 16 auch tagsüber laden')).find('input')
+        const option = wrapper.findAll('.checkbox-field').find(field => field.text().startsWith('Sendungen mit Altersfreigabe auch tagsüber laden')).find('input')
         const before = option.element.checked
 
         // Act

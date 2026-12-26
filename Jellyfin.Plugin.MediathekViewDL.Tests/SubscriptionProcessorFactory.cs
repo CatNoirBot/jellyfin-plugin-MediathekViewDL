@@ -1,6 +1,7 @@
 using Broadcasters.Api.Ard;
 using Broadcasters.Api.Arte;
 using Broadcasters.Api.Kika;
+using Broadcasters.Api.Zdf;
 using Jellyfin.Plugin.MediathekViewDL.Configuration;
 using Jellyfin.Plugin.MediathekViewDL.Data;
 using Jellyfin.Plugin.MediathekViewDL.Services.Ard;
@@ -16,6 +17,7 @@ using Jellyfin.Plugin.MediathekViewDL.Services.Media;
 using Jellyfin.Plugin.MediathekViewDL.Services.Metadata;
 using Jellyfin.Plugin.MediathekViewDL.Services.Subscriptions;
 using Jellyfin.Plugin.MediathekViewDL.Services.Subscriptions.Runs;
+using Jellyfin.Plugin.MediathekViewDL.Services.Zdf;
 using MediaBrowser.Controller.Library;
 using MediathekView.Api.External;
 using MediathekView.Api.Models;
@@ -44,7 +46,8 @@ internal static class SubscriptionProcessorFactory
         IEmbeddedMetadataReader? metadataReader = null,
         IArteClient? arteClient = null,
         IArdClient? ardClient = null,
-        IKikaClient? kikaClient = null)
+        IKikaClient? kikaClient = null,
+        IZdfClient? zdfClient = null)
     {
         queue ??= Mock.Of<IDownloadQueueManager>();
         history ??= Mock.Of<IDownloadHistoryRepository>();
@@ -77,6 +80,7 @@ internal static class SubscriptionProcessorFactory
             [
                 arteVersionFinder,
                 new ArdVersionFinder(ardClient ?? Mock.Of<IArdClient>(), videoParser, cache, Mock.Of<ILogger<ArdVersionFinder>>()),
+                new ZdfVersionFinder(zdfClient ?? Mock.Of<IZdfClient>(), videoParser, cache, Mock.Of<ILogger<ZdfVersionFinder>>()),
                 new KikaEpisodeFinder(kikaClient ?? Mock.Of<IKikaClient>(), ardClient ?? Mock.Of<IArdClient>(), apiClient, videoParser, cache, Mock.Of<ILogger<KikaEpisodeFinder>>()),
             ],
             new KnownVideoFinder(history, fileNameBuilder, metadataReader),
